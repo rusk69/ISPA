@@ -220,8 +220,50 @@ if __name__ == "__main__":
     data_file_path = "WA_Fn-UseC_-Telco-Customer-Churn.csv"
     
     try:
-        predictor.run_complete_analysis(data_file_path)
-    except FileNotFoundError:
-        print(f"Data file '{data_file_path}' not found. Please download the dataset and update the file path.")
+        # Check if the data file exists before running the analysis
+        import os
+        if not os.path.exists(data_file_path):
+            print(f"Data file '{data_file_path}' not found.")
+            print("Please make sure the dataset file is in the correct location.")
+        else:
+            print(f"Found dataset: {data_file_path}")
+            print("Starting analysis...")
+            
+            # Run the complete analysis and get the best model
+            best_model = predictor.run_complete_analysis(data_file_path)
+            
+            # Show model output
+            if best_model is not None:
+                print("\n" + "="*50)
+                print("MODEL OUTPUT SUMMARY")
+                print("="*50)
+                
+                # Test the model to show actual predictions
+                if predictor.X_test is not None and predictor.y_test is not None:
+                    # Get predictions
+                    y_pred = best_model.predict(predictor.X_test)
+                    y_prob = best_model.predict_proba(predictor.X_test)[:, 1]
+                    
+                    # Calculate metrics
+                    accuracy = accuracy_score(predictor.y_test, y_pred)
+                    auc_score = roc_auc_score(predictor.y_test, y_prob)
+                    
+                    print(f"Model Accuracy: {accuracy:.4f}")
+                    print(f"Model ROC-AUC Score: {auc_score:.4f}")
+                    
+                    # Show some sample predictions
+                    print(f"\nSample predictions from test set (first 10):")
+                    for i in range(min(10, len(y_pred))):
+                        actual = predictor.y_test.iloc[i]
+                        predicted = y_pred[i]
+                        prob = y_prob[i]
+                        print(f"  Actual: {actual}, Predicted: {predicted}, Probability: {prob:.3f}")
+                        
+                print("\nModel training and evaluation completed successfully!")
+            else:
+                print("No model was created due to errors during analysis.")
+                
     except Exception as e:
         print(f"An error occurred: {e}")
+        import traceback
+        traceback.print_exc()

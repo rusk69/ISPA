@@ -176,16 +176,8 @@ SOFTWARE.
 
 ## 📬 Contact
 
-Data Science Analysis Team - [your-email@example.com](mailto:your-email@example.com)
+Data Science Analysis Team - [jm4985@srmist.edu.in, ac5462@srmist.edu.in]
 
-Project Link: [https://github.com/your-username/customer-churn-prediction](https://github.com/your-username/customer-churn-prediction)
+Project Link: [https://github.com/rusk69/ISPA)
 
 ---
-
-<div align="center">
-
-**Made with ❤️ for Data Science Enthusiasts**
-
-[![forthebadge](https://forthebadge.com/images/badges/made-with-python.svg)](https://forthebadge.com) [![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://forthebadge.com)
-
-</div>
